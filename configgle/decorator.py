@@ -224,11 +224,7 @@ def _resolve_annotation(
             ),
             globalns=cast(
                 dict[str, object],
-                getattr(
-                    cast(object, inspect.unwrap(constructor)),
-                    "__globals__",
-                    {},
-                ),
+                getattr(cast(object, inspect.unwrap(constructor)), "__globals__", {}),
             ),
             localns=localns,
         )

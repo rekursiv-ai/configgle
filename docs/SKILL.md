@@ -96,7 +96,7 @@ conv_momentum: float = 0.6  # only meaningful for the other
 # Good: the config carries the callable and its arguments. The step never
 # learns which optimizer it is running.
 optimizer: Makeable[Callable[..., Optimizer]] = field(
-    default_factory=CompositeOptimizer.Config,
+    default_factory=CompositeOptimizer.Config
 )
 ```
 
@@ -131,7 +131,7 @@ cfg.step.optimizer = CompositeOptimizer.Config(
     optimizers=[
         PartialConfig(torch.optim.SGD, lr=0.67, momentum=0.85),
         Muon.Config(lr=0.24, ns_steps=3),
-    ],
+    ]
 )
 
 # Good: same line count, one assignment per fact, and each line's PATH says
@@ -368,7 +368,7 @@ pair with `MutableSequence`:
 
 ```python
 garnishes: MutableSequence[Makeable[Garnish]] = field(
-    default_factory=list[Makeable[Garnish]],
+    default_factory=list[Makeable[Garnish]]
 )
 """Garnishes stacked top-to-bottom in order."""
 ```
@@ -392,7 +392,7 @@ the parent's `finalize()` won't fill in (assume `Topping.Config` has
 
 ```python
 topping: Makeable[Topping] = field(
-    default_factory=lambda: Topping.Config(kind="pickles"),
+    default_factory=lambda: Topping.Config(kind="pickles")
 )
 ```
 

@@ -51,11 +51,7 @@ def test_an_inline_config_has_every_makeable_member(
 
 def test_a_config_reports_the_call_it_defers() -> None:
     assert InlineConfig(int, "1", base=2).deferred_call() == (int, ["1"], {"base": 2})
-    assert PartialConfig(int, "1", base=2).deferred_call() == (
-        int,
-        ["1"],
-        {"base": 2},
-    )
+    assert PartialConfig(int, "1", base=2).deferred_call() == (int, ["1"], {"base": 2})
 
 
 def test_an_inline_config_is_a_fig() -> None:
@@ -282,11 +278,7 @@ def test_inline_config_makes_nested_containers_and_shared_children_once() -> Non
         values_tuple: tuple[Value, ...],
         values_mapping: dict[str, Value],
     ) -> tuple[list[Value], tuple[Value, ...], dict[str, Value]]:
-        return (
-            values_list,
-            values_tuple,
-            values_mapping,
-        )
+        return (values_list, values_tuple, values_mapping)
 
     config = InlineConfig(collect, [shared], (shared,), {"value": shared})
 

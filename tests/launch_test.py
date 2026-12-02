@@ -221,11 +221,7 @@ def test_main_makes_and_runs_runnable_result(monkeypatch: pytest.MonkeyPatch) ->
         ran.append(True)
 
     monkeypatch.setattr(Runnable, "run", record_run)
-    monkeypatch.setattr(
-        sys,
-        "argv",
-        ["configgle", f"{__name__}.runnable"],
-    )
+    monkeypatch.setattr(sys, "argv", ["configgle", f"{__name__}.runnable"])
     assert launch.main() == 0
     assert ran == [True]
 
@@ -267,11 +263,7 @@ def test_main_returns_zero_for_non_runnable_result(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """The launcher treats a made non-runnable object as a successful build."""
-    monkeypatch.setattr(
-        sys,
-        "argv",
-        ["configgle", f"{__name__}.baseline"],
-    )
+    monkeypatch.setattr(sys, "argv", ["configgle", f"{__name__}.baseline"])
     assert launch.main() == 0
 
 
