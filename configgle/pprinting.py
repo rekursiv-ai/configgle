@@ -48,11 +48,7 @@ if TYPE_CHECKING:
     from configgle.tree import Work
 
 
-__all__ = [
-    "format_diff",
-    "pformat",
-    "pprint",
-]
+__all__ = ["format_diff", "pformat", "pprint"]
 
 _T = TypeVar("_T")
 
@@ -839,12 +835,7 @@ def _sxs_diff(
     )
 
 
-def _fields_diff(
-    configs: list[object],
-    *,
-    options: PformatOptions,
-    color: bool,
-) -> str:
+def _fields_diff(configs: list[object], *, options: PformatOptions, color: bool) -> str:
     """Render only changed paths, with blank cells for absent fields."""
     leaf_options = options.copy()
     leaf_options["depth"] = None

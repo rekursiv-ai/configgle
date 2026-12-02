@@ -86,22 +86,11 @@ if TYPE_CHECKING:
     from ty_extensions import Intersection
 
 
-from treekle import (
-    Dialect,
-    Hooks,
-    MutablePlainTree,
-    PlainTree,
-    from_plain,
-    to_plain,
-)
+from treekle import Dialect, Hooks, MutablePlainTree, PlainTree, from_plain, to_plain
 from treekle.absent import ABSENT
 from treekle.reflect import attribute_names
 
-from configgle.custom_types import (
-    DataclassLike,
-    Makeable,
-    PformatOptions,
-)
+from configgle.custom_types import DataclassLike, Makeable, PformatOptions
 from configgle.pprinting import (
     _DEFAULT_CONTINUATION_PIPE_THRESHOLD,
     _SHORT_SEQUENCE_MAX_WIDTH,
@@ -110,22 +99,10 @@ from configgle.pprinting import (
     pprint,
 )
 from configgle.tree import attributes
-from configgle.walk import (
-    _copy_walk,
-    bind_late,
-    finalize_value,
-)
+from configgle.walk import _copy_walk, bind_late, finalize_value
 
 
-__all__ = [
-    "Dataclass",
-    "Fig",
-    "Maker",
-    "Makes",
-    "Makes2",
-    "make",
-    "update",
-]
+__all__ = ["Dataclass", "Fig", "Maker", "Makes", "Makes2", "make", "update"]
 
 
 _T = TypeVar("_T")
@@ -503,20 +480,10 @@ class Maker(Generic[_ParentT_co], metaclass=MakerMeta):
           tree: A plain tree that ``deserialize`` reverses into live objects.
 
         """
-        return to_plain(
-            self,
-            dialect=dialect,
-            mutable=mutable,
-            hooks=hooks or {},
-        )
+        return to_plain(self, dialect=dialect, mutable=mutable, hooks=hooks or {})
 
     @classmethod
-    def deserialize(
-        cls,
-        tree: PlainTree,
-        *,
-        hooks: Hooks | None = None,
-    ) -> Self:
+    def deserialize(cls, tree: PlainTree, *, hooks: Hooks | None = None) -> Self:
         """Reconstruct a config from a tree produced by ``serialize``.
 
         Resolves config classes and callables by their recorded import path, so

@@ -1,15 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import field
-from typing import (
-    TYPE_CHECKING,
-    Literal,
-    NamedTuple,
-    Protocol,
-    Self,
-    cast,
-    override,
-)
+from typing import TYPE_CHECKING, Literal, NamedTuple, Protocol, Self, cast, override
 
 import copy
 import dataclasses
@@ -188,10 +180,7 @@ def test_mutable():
 def test_make_without_parent():
     """Test Maker.make() raises error when no parent class."""
     maker = Maker()
-    with pytest.raises(
-        ValueError,
-        match="Maker must be nested in a parent class",
-    ):
+    with pytest.raises(ValueError, match="Maker must be nested in a parent class"):
         maker.make()
 
 
@@ -1444,10 +1433,7 @@ def test_udiff_colors_only_on_request_or_a_terminal() -> None:
 @pytest.mark.parametrize("mode", ["bogus"])
 def test_udiff_rejects_an_unknown_mode(mode: str) -> None:
     with pytest.raises(AssertionError, match="bogus"):
-        BaseConfig().udiff(
-            BaseConfig(),
-            mode=cast(Literal["diff"], mode),
-        )
+        BaseConfig().udiff(BaseConfig(), mode=cast(Literal["diff"], mode))
 
 
 def test_diff_includes_different_class_defaults() -> None:
@@ -2206,9 +2192,7 @@ def test_makes_alias_exposes_origin_and_type_argument() -> None:
     assert alias.__mro_entries__((alias,)) == ()
 
 
-def test_pformat_default_options_are_forwarded(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_pformat_default_options_are_forwarded(monkeypatch: pytest.MonkeyPatch) -> None:
     """Pformat's defaults preserve the documented rendering policy."""
     calls: dict[str, object] = {}
 
@@ -2237,9 +2221,7 @@ def test_pformat_default_options_are_forwarded(
     }
 
 
-def test_pprint_default_options_are_forwarded(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_pprint_default_options_are_forwarded(monkeypatch: pytest.MonkeyPatch) -> None:
     """Pprint's defaults preserve the documented rendering policy."""
     calls: dict[str, object] = {}
 

@@ -12,15 +12,7 @@ from treekle.absent import ABSENT
 import pytest
 
 from configgle.lib.testing.resources import recursion_headroom
-from configgle.tree import (
-    Work,
-    children,
-    drive,
-    traverse,
-    tree_map,
-    walk,
-    walk_into,
-)
+from configgle.tree import Work, children, drive, traverse, tree_map, walk, walk_into
 
 
 if TYPE_CHECKING:
@@ -284,10 +276,7 @@ class TestTreeMap:
         value: deque[object] = deque()
         value.append(value)
 
-        with pytest.raises(
-            ValueError,
-            match=r"^cannot walk a cycle through a deque$",
-        ):
+        with pytest.raises(ValueError, match=r"^cannot walk a cycle through a deque$"):
             tree_map(value)
 
 

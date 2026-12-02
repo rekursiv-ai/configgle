@@ -36,11 +36,7 @@ if TYPE_CHECKING:
     from _typeshed import SupportsWrite
 
 
-__all__ = [
-    "ReprMemo",
-    "StackPrinter",
-    "plain_repr",
-]
+__all__ = ["ReprMemo", "StackPrinter", "plain_repr"]
 
 
 type _Text = tuple[str, bool, bool]

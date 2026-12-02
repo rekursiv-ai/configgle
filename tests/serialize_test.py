@@ -14,13 +14,7 @@ import json
 import operator
 import pickle
 
-from treekle import (
-    Hooks,
-    PlainTree,
-    ReadError,
-    from_plain,
-    to_plain,
-)
+from treekle import Hooks, PlainTree, ReadError, from_plain, to_plain
 
 import pytest
 
@@ -28,11 +22,7 @@ from configgle.fig import Dataclass, Fig
 from configgle.inline import InlineConfig, PartialConfig
 
 
-def encode_graph(
-    value: object,
-    *,
-    hooks: Hooks | None = None,
-) -> PlainTree:
+def encode_graph(value: object, *, hooks: Hooks | None = None) -> PlainTree:
     return to_plain(value, hooks=hooks or {})
 
 
@@ -622,11 +612,7 @@ def test_stale_function_import_path_is_rejected(
 ) -> None:
     """A stale function cannot borrow a live function's import path."""
     monkeypatch.setattr(_stale_redefined_fn, "__name__", "_live_redefined_fn")
-    monkeypatch.setattr(
-        _stale_redefined_fn,
-        "__qualname__",
-        "_live_redefined_fn",
-    )
+    monkeypatch.setattr(_stale_redefined_fn, "__qualname__", "_live_redefined_fn")
     assert _stale_redefined_fn is not _live_redefined_fn
     with pytest.raises(TypeError, match="does not resolve to the same object"):
         encode_graph(_stale_redefined_fn)

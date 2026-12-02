@@ -53,9 +53,7 @@ def apply_overrides(config: Makeable[object], overrides: list[str]) -> None:
     """
     for override in overrides:
         if "=" not in override:
-            raise ValueError(
-                f"Malformed override `{override}`; expected PATH=VALUE.",
-            )
+            raise ValueError(f"Malformed override `{override}`; expected PATH=VALUE.")
         path, _, raw = override.partition("=")
         keys = path.split(".")
         if not path or "" in keys:

@@ -100,9 +100,7 @@ def resolve_config(path: str) -> Makeable[object]:
 
     config = function()
     if not isinstance(config, Makeable):
-        raise TypeError(
-            f"'{path}' returned {type(config).__name__}, not a config.",
-        )
+        raise TypeError(f"'{path}' returned {type(config).__name__}, not a config.")
     return config
 
 

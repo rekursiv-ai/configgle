@@ -303,11 +303,7 @@ def tree_map[T](
         no other node copied in between, such as a deque holding itself.
 
     """
-    state = _TreeMap(
-        visit=visit,
-        in_place=in_place,
-        done={} if done is None else done,
-    )
+    state = _TreeMap(visit=visit, in_place=in_place, done={} if done is None else done)
     root = state.enter(value)
     if not isinstance(root, _Frame):
         return cast("T", root)

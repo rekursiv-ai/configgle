@@ -285,10 +285,7 @@ def _finalized(node: object) -> object:
 # ``modules(self, kind)`` made ``make()`` raise ``TypeError``. Naming the class also
 # keeps torch out of configgle's imports; an instance cannot exist until torch is
 # imported anyway.
-def _is_torch_module(
-    node: object,
-    known: dict[type, bool],
-) -> TypeGuard[_ModuleTree]:
+def _is_torch_module(node: object, known: dict[type, bool]) -> TypeGuard[_ModuleTree]:
     """Whether ``node`` is a ``torch.nn.Module``; ``known`` caches the answer by type."""
     cls = type(node)
     found = known.get(cls)

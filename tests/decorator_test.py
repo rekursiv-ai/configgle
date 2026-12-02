@@ -629,9 +629,7 @@ def test_autofig_uses_keyword_only_generated_config() -> None:
     )
 
 
-def test_autofig_uses_annotationlib_on_314(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_autofig_uses_annotationlib_on_314(monkeypatch: pytest.MonkeyPatch) -> None:
     """Python 3.14 uses annotationlib's forward-reference format."""
     # The public package validates on 3.12, which has no ``annotationlib``.
     pytest.importorskip("annotationlib")

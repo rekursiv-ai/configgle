@@ -686,14 +686,7 @@ def test_bind_late_reaches_late_bound_objects_in_every_container():
         collections.deque([Late("sequence")]),
     ]
     bind_late(root)
-    assert sorted(bound) == [
-        "dict",
-        "frozenset",
-        "mapping",
-        "sequence",
-        "set",
-        "tuple",
-    ]
+    assert sorted(bound) == ["dict", "frozenset", "mapping", "sequence", "set", "tuple"]
 
 
 def test_bind_late_treats_a_builtin_object_as_a_leaf() -> None:
@@ -758,12 +751,7 @@ def test_traverse_adapts_matches_and_forwards_options(
     root.after = [child]
     expected = {
         "": walk.Match(fqn="", config=root, parent=None, attr=None),
-        "after[0]": walk.Match(
-            fqn="after[0]",
-            config=child,
-            parent=root.after,
-            attr=0,
-        ),
+        "after[0]": walk.Match(fqn="after[0]", config=child, parent=root.after, attr=0),
     }
 
     matches = list(traverse(root, cls, **options))

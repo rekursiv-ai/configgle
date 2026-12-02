@@ -518,9 +518,7 @@ def test_an_inline_call_counts_each_nesting_toward_the_depth() -> None:
     )
 
 
-def _identity_function(
-    function: Callable[[str], str],
-) -> Callable[[str], str]:
+def _identity_function(function: Callable[[str], str]) -> Callable[[str], str]:
     return function
 
 
@@ -534,10 +532,7 @@ def test_function_repr_preserves_callable_identity(
     wrap: Callable[[Callable[[str], str]], object],
     mask_memory_addresses: bool,
 ) -> None:
-    re_escape = pformat(
-        wrap(re.escape),
-        mask_memory_addresses=mask_memory_addresses,
-    )
+    re_escape = pformat(wrap(re.escape), mask_memory_addresses=mask_memory_addresses)
     glob_escape = pformat(
         wrap(glob.escape),
         mask_memory_addresses=mask_memory_addresses,
@@ -628,11 +623,7 @@ def test_functions_render_their_captured_values() -> None:
     assert pformat(_defaulted) == f"{__name__}._defaulted"
     scaler = _scaler(1)
     assert isinstance(scaler, types.FunctionType)
-    unbound = types.FunctionType(
-        scaler.__code__,
-        {},
-        closure=(types.CellType(),),
-    )
+    unbound = types.FunctionType(scaler.__code__, {}, closure=(types.CellType(),))
     assert pformat(unbound) == "lambda x: x * k"
 
 
@@ -910,13 +901,7 @@ def test_format_diff_colors_only_a_terminal_stdout_by_default() -> None:
 
 
 def test_format_diff_labels_each_changed_variant_and_skips_equal_ones() -> None:
-    result = pprinting.format_diff(
-        [1, 1, 2],
-        mode="diff",
-        n=0,
-        color=False,
-        options={},
-    )
+    result = pprinting.format_diff([1, 1, 2], mode="diff", n=0, color=False, options={})
     assert result == "config[0] → config[2]\n--- \n+++ \n@@ -1 +1 @@\n-1\n+2"
 
 
@@ -1313,16 +1298,12 @@ def test_field_rows_exact_alignment_color_and_multiline_blanks() -> None:
         "x   │ \x1b[31ma   \x1b[0m │ \x1b[32mz \x1b[0m │",
         "    │ \x1b[31mb   \x1b[0m │    │",
     ]
-    assert _render_field_row(
-        ("x", "a", "a", "b"),
-        widths=[3, 4, 2, 2],
-        color=True,
-    ) == ["x   │ \x1b[31ma   \x1b[0m │ a  │ \x1b[32mb \x1b[0m"]
-    assert _render_field_row(
-        ("x", "", None),
-        widths=[3, 4, 2],
-        color=False,
-    ) == ["x   │      │"]
+    assert _render_field_row(("x", "a", "a", "b"), widths=[3, 4, 2, 2], color=True) == [
+        "x   │ \x1b[31ma   \x1b[0m │ a  │ \x1b[32mb \x1b[0m",
+    ]
+    assert _render_field_row(("x", "", None), widths=[3, 4, 2], color=False) == [
+        "x   │      │",
+    ]
 
 
 def test_side_by_side_keeps_headers_whole_when_narrow() -> None:
@@ -1542,12 +1523,7 @@ def test_multiline_speculative_format_finalizes_nested_config_once() -> None:
             finalizations += 1
             return super().finalize()
 
-    pformat(
-        [Config()],
-        width=10,
-        hide_default_values=False,
-        short_sequence_max_width=5,
-    )
+    pformat([Config()], width=10, hide_default_values=False, short_sequence_max_width=5)
 
     assert finalizations == 1
 
@@ -1747,12 +1723,7 @@ class TestFormatNamespaceItems:
     def test_multiple_items(self):
         """Multiple items should each appear on their own line."""
         obj = _SimpleData(x=99, y="world")
-        result = pformat(
-            obj,
-            extra_compact=True,
-            hide_default_values=True,
-            width=20,
-        )
+        result = pformat(obj, extra_compact=True, hide_default_values=True, width=20)
         assert "x=99" in result
         assert "y='world'" in result
 
@@ -1874,11 +1845,7 @@ class _MixedDefaults:
 
 
 def test_one_ambiguous_default_does_not_unhide_unrelated_defaults() -> None:
-    result = pformat(
-        _MixedDefaults(),
-        hide_default_values=True,
-        width=20,
-    )
+    result = pformat(_MixedDefaults(), hide_default_values=True, width=20)
 
     assert "ordinary=" not in result
 
@@ -1904,10 +1871,7 @@ class TestFilterNonDefaultItems:
         obj = SideEffectData()
         assert (constructions, factory_calls) == (1, [1])
 
-        filtered = _filter_non_default_items(
-            obj,
-            [("value", 1), ("items", obj.items)],
-        )
+        filtered = _filter_non_default_items(obj, [("value", 1), ("items", obj.items)])
 
         assert filtered == [("items", [])]
         assert (constructions, factory_calls) == (1, [1])
@@ -2014,21 +1978,12 @@ class TestPprintListDispatch:
             )
 
         obj = WithList()
-        result = pformat(
-            obj,
-            extra_compact=False,
-            hide_default_values=False,
-            width=40,
-        )
+        result = pformat(obj, extra_compact=False, hide_default_values=False, width=40)
         assert "items=" in result
 
     def test_format_items_no_extra_compact(self):
         """With extra_compact=False, parent _format_items is used."""
-        result = pformat(
-            list(range(20)),
-            extra_compact=False,
-            width=40,
-        )
+        result = pformat(list(range(20)), extra_compact=False, width=40)
         assert "0" in result
 
 
@@ -2052,10 +2007,7 @@ class TestPprintDataclassWithPipes:
 
     def test_dataclass_with_pipes_disabled(self):
         """Pipes disabled should produce no pipe characters."""
-        obj = _NestedData(
-            inner=_SimpleData(x=99),
-            values=list(range(50)),
-        )
+        obj = _NestedData(inner=_SimpleData(x=99), values=list(range(50)))
         result = pformat(
             obj,
             extra_compact=True,
@@ -2215,9 +2167,9 @@ def test_format_and_collapse_item_exact_allowance_boundary() -> None:
 def test_try_format_items_on_one_line_exact_width_boundary() -> None:
     printer = FigPrinter(width=30)
     item = list(range(10))
-    assert drive(
-        printer._one_line_items([item], {}, 0, indent=0, allowance=0),
-    ) == ("[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]")
+    assert drive(printer._one_line_items([item], {}, 0, indent=0, allowance=0)) == (
+        "[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]"
+    )
 
 
 def test_try_format_items_on_one_line_preserves_format_depth() -> None:
@@ -2424,11 +2376,7 @@ def test_public_wrappers_forward_every_option(monkeypatch: pytest.MonkeyPatch) -
         expected_pformat,
         expected_pprint,
         expected_defaults,
-        {
-            "stream": default_stream,
-            **expected_defaults,
-            "indent": 4,
-        },
+        {"stream": default_stream, **expected_defaults, "indent": 4},
     ]
 
 
@@ -2574,10 +2522,7 @@ def test_last_namespace_field_uses_caller_allowance() -> None:
 
 @pytest.mark.parametrize(
     ("width", "expected"),
-    [
-        (6, "_Trio(\n    a={ },\n    b=1\n  )"),
-        (7, "_Trio(\n    a={},\n    b=1\n  )"),
-    ],
+    [(6, "_Trio(\n    a={ },\n    b=1\n  )"), (7, "_Trio(\n    a={},\n    b=1\n  )")],
 )
 def test_non_last_namespace_field_reserves_one_column(
     width: int,
@@ -2645,10 +2590,7 @@ def test_a_repr_masking_shortens_to_the_width_prints_whole(
         ([_ListOf([_Shrinks()])], "[[_Shrinks(text='')]]"),
     ],
 )
-def test_width_is_measured_on_the_finalized_items(
-    value: object,
-    expected: str,
-) -> None:
+def test_width_is_measured_on_the_finalized_items(value: object, expected: str) -> None:
     # CPython's item layout, unlike ours, never reproduces the one-line repr.
     rendered = pformat(
         value,

@@ -250,9 +250,7 @@ def test_it_lays_out_what_pretty_printer_lays_out(
     [{"indent": 2.0}, {"width": 40.0}, {"compact": 1}],
     ids=repr,
 )
-def test_it_coerces_options_as_pretty_printer_does(
-    options: dict[str, object],
-) -> None:
+def test_it_coerces_options_as_pretty_printer_does(options: dict[str, object]) -> None:
     value = {"alpha": list(range(30)), "beta": {"gamma": "x" * 50}}
     expected = cast(_Printer, PrettyPrinter)(**options).pformat(value)
 
@@ -312,9 +310,7 @@ def test_its_one_line_text_matches_pretty_printer_at_a_depth(
 ) -> None:
     """A depth cut, and a value already on the path, read as in ``pprint``."""
     context = {id(value): 1} if seen else {}
-    expected = _as_flags(
-        PrettyPrinter().format(value, dict(context), maxlevels, level),
-    )
+    expected = _as_flags(PrettyPrinter().format(value, dict(context), maxlevels, level))
 
     assert StackPrinter().format(value, dict(context), maxlevels, level) == expected
 
@@ -410,11 +406,7 @@ def test_a_subclass_memo_and_leaf_shape_the_one_line_text() -> None:
     assert printer.pformat(point) == "Point(x=<1>, y=<remembered>)"
 
 
-@pytest.mark.parametrize(
-    "value",
-    [[1, [2]], {"k": [1]}, Point(x=1, y=[2])],
-    ids=_kind,
-)
+@pytest.mark.parametrize("value", [[1, [2]], {"k": [1]}, Point(x=1, y=[2])], ids=_kind)
 def test_plain_repr_remembers_each_container_it_builds(value: object) -> None:
     memo: ReprMemo = {}
 
