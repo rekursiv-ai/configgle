@@ -262,8 +262,8 @@ wheels = [
 
 [[package]]
 name = "codedoctor"
-version = "0.1.16.dev10+g002557396"
-source = { git = "https://github.com/rekursiv-ai/codedoctor?branch=main#002557396c45c4e887c7d478ffa365e379b3808f" }
+version = "0.1.16.dev11+g4e8214f85"
+source = { git = "https://github.com/rekursiv-ai/codedoctor?branch=main#4e8214f85bc962aaccb4b87d3064022c10ffec1e" }
 dependencies = [
     { name = "pyyaml" },
     { name = "rignore" },
@@ -2011,8 +2011,8 @@ wheels = [
 
 [[package]]
 name = "rekursiv-ai-typings"
-version = "0.1.29.dev13+gd96a7212d"
-source = { git = "https://github.com/rekursiv-ai/typings?branch=main#d96a7212db9aba0b2d4694da2d50bc5787e71913" }
+version = "0.1.29.dev14+g52ccfb3f6"
+source = { git = "https://github.com/rekursiv-ai/typings?branch=main#52ccfb3f693da74fe5bbd66eff90d920013f142f" }
 
 [[package]]
 name = "requests"
