@@ -50,6 +50,14 @@ configgle = "configgle.launch:main"
 # Requirements are floors; uv.lock fixes versions. Never cap a dependency.
 # Public package deltas replace project.dependencies; these groups are monorepo-only.
 
+# Summaries and vignettes embedded on this machine: sagent[embedding] in the export.
+sagent-external-embedding = [
+    "huggingface-hub>=2.4.0",
+    "numpy>=2.5.4",
+    "onnxruntime>=1.32.0",
+    "tokenizers>=0.23.3",
+]
+
 default-cuda = [
     "torch",
     "torchao",
