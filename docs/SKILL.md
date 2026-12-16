@@ -272,7 +272,10 @@ Rules:
   the derived values is the thing that failed. So the config you most
   need to inspect is the one whose propagated widths, resolved paths,
   and inferred heads are all missing, and the reason is two warnings
-  deep. Raising costs the finalized view, not the view.
+  deep. Raising costs the finalized view, not the view. The one exception:
+  a `finalize()` may raise to guard a value it is computing (lengths it
+  zips, a width it divides, an index it reads), since that derivation
+  would fail anyway; the raise names why.
 - Never use `__post_init__` -- it doesn't run after users mutate fields.
 
 When `__init__` grows past two or three structural decisions
