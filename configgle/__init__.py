@@ -298,9 +298,10 @@ a call: ``deferred_call()`` returns its callable and arguments. Both inline
 configs satisfy it, and ``pprint`` renders any config that does as its call.
 
 ``Makeable`` -- Runtime-checkable ``Protocol`` defining the config
-interface: ``make()``, ``finalize()``, ``update()``, plus the ``_finalized``
-and ``parent_class`` members. All five are required, so ``isinstance``
-rejects a class carrying only the three methods. Also aliased as
+interface: ``make()``, ``finalize()``, ``finalized()``, ``copy_tree()``,
+``update()``, plus the ``_finalized``, ``is_finalized`` and ``parent_class``
+members. All are required, so ``isinstance`` rejects a class carrying only the
+three methods. ``is_finalized`` is the public read of the finalize state. Also aliased as
 ``Configurable``.
 
 ``Maker`` subclasses also integrate with IPython/Jupyter via

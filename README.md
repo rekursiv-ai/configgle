@@ -233,9 +233,9 @@ lands, both become unnecessary.
 ### Covariant `Makeable` protocol
 
 `Makeable[T]` is a covariant protocol satisfied by any `Fig`, `InlineConfig`,
-or custom class exposing `make()`, `finalize()`, `update()`, plus the
-`_finalized` and `parent_class` members (`Maker` and `InlineConfig` provide all
-five). Because it's covariant, `Makeable[Dog]` is assignable to
+or custom class exposing `make()`, `finalize()`, `finalized()`, `copy_tree()`,
+`update()`, plus the `_finalized`, `is_finalized` and `parent_class` members
+(`Maker` and `InlineConfig` provide them all). Because it's covariant, `Makeable[Dog]` is assignable to
 `Makeable[Animal]`:
 
 ```python

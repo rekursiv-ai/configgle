@@ -320,6 +320,15 @@ class Maker(Generic[_ParentT_co], metaclass=MakerMeta):
         """
         return _copy_walk(self, {} if visited is None else visited)
 
+    @property
+    def is_finalized(self) -> bool:
+        """Whether ``finalize`` has run on this config.
+
+        A template that a parent finalizes per use (a sampled family, a study
+        per task) must arrive pending; this is how its owner checks.
+        """
+        return self._finalized
+
     def finalized(self) -> Self:
         """Return a finalized copy, running ``finalize`` only if still pending.
 

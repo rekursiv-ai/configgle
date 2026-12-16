@@ -179,6 +179,11 @@ class Makeable(Protocol[_T_co]):
     @property
     def _finalized(self) -> bool: ...
 
+    @property
+    def is_finalized(self) -> bool:
+        """Whether ``finalize`` has run on this config."""
+        ...
+
     # Ideally this would be a read-only class attribute -- covariant and
     # accessible on both class and instance. Python's type system has no such
     # concept, so we pick @property (covariant, instance-only) over the
@@ -204,6 +209,10 @@ class Makeable(Protocol[_T_co]):
 
     def finalize(self) -> Self:
         """Finalize."""
+        ...
+
+    def finalized(self) -> Self:
+        """Return a finalized copy, finalizing only if still pending."""
         ...
 
     def copy_tree(self, visited: dict[int, object] | None = ...) -> Self:

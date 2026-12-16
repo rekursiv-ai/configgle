@@ -440,6 +440,19 @@ def test_finalized_works_on_a_frozen_config() -> None:
     assert TestConfig().finalized()._finalized is True
 
 
+def test_is_finalized_reads_the_finalize_state() -> None:
+    class TestConfig(Fig):
+        x: int = 1
+
+    pending = TestConfig()
+    assert not pending.is_finalized
+    assert pending.finalized().is_finalized
+    assert not pending.is_finalized, "finalized() must leave the original pending"
+    inline = InlineConfig(int)
+    assert inline.is_finalized is False
+    assert inline.finalize().is_finalized is True
+
+
 def test_finalize_is_in_place():
     """Finalize mutates the receiver; copy_tree().finalize() isolates it."""
 
@@ -821,9 +834,9 @@ def test_inline_config_satisfies_makeable():
 def test_makeable_requires_more_than_the_three_methods():
     """make/finalize/update alone do not satisfy Makeable.
 
-    Guards the documented contract: ``_finalized``, ``parent_class``, and
-    ``copy_tree`` belong to the protocol too, so a class carrying only the
-    three obvious methods is rejected by isinstance.
+    Guards the documented contract: ``_finalized``, ``parent_class``,
+    ``finalized`` and ``copy_tree`` belong to the protocol too, so a class
+    carrying only the three obvious methods is rejected by isinstance.
     """
 
     class ThreeMethods:
@@ -838,10 +851,14 @@ def test_makeable_requires_more_than_the_three_methods():
 
     class EveryMember(ThreeMethods):
         _finalized = False
+        is_finalized = False
         parent_class: type | None = None
 
         def copy_tree(self, visited: dict[int, object] | None = None) -> Self:
             del visited
+            return self
+
+        def finalized(self) -> Self:
             return self
 
     assert not isinstance(ThreeMethods(), Makeable)
