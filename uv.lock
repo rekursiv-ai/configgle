@@ -22,12 +22,14 @@ required-markers = [
 conflicts = [[
     { package = "configgle", extra = "cpu" },
     { package = "configgle", extra = "cu126" },
+    { package = "configgle", extra = "cu128" },
     { package = "configgle", extra = "cu130" },
     { package = "configgle", extra = "cu132" },
     { package = "configgle", extra = "cu134" },
 ], [
     { package = "configgle", extra = "cpu" },
     { package = "configgle", extra = "cu126" },
+    { package = "configgle", extra = "cu128" },
     { package = "configgle", extra = "cu130" },
     { package = "configgle", extra = "cu134" },
     { package = "configgle", group = "default-cuda" },
@@ -263,8 +265,8 @@ wheels = [
 
 [[package]]
 name = "codedoctor"
-version = "0.1.18.dev2+g98ba50eed"
-source = { git = "https://github.com/rekursiv-ai/codedoctor?branch=main#98ba50eed41ba3abe437bcf3281fff06ac3f5b9a" }
+version = "0.1.18.dev3+g5b8ba0ce3"
+source = { git = "https://github.com/rekursiv-ai/codedoctor?branch=main#5b8ba0ce38525f60caf266c425954549168cbfae" }
 dependencies = [
     { name = "pyyaml" },
     { name = "rignore" },
@@ -2017,8 +2019,8 @@ wheels = [
 
 [[package]]
 name = "rekursiv-ai-typings"
-version = "0.1.31.dev1+g052149ee1"
-source = { git = "https://github.com/rekursiv-ai/typings?branch=main#052149ee119efdf7b4d67ba30c4b9285c23acc56" }
+version = "0.1.31.dev3+gccd745fe0"
+source = { git = "https://github.com/rekursiv-ai/typings?branch=main#ccd745fe0a7c6bb0d24159400d12985149f8e33b" }
 
 [[package]]
 name = "requests"
