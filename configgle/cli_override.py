@@ -9,7 +9,9 @@ An override names a (possibly nested) field by a dotted path. Every hop is
 validated against the node's *declared* fields, never an arbitrary attribute or
 method, so a typo fails loudly instead of silently creating state. The leaf
 value is parsed as a JSON literal (``true`` / ``3e-4`` / ``[1, 2]`` decode
-naturally) and then coerced to the field's declared type.
+naturally) and then coerced to the field's declared type. A ``Makeable`` slot
+takes the dotted path of a config, built with its defaults, whose fields further
+overrides then set: ``model=pkg.mod.Model.Config`` then ``model.width=8``.
 """
 
 from __future__ import annotations
@@ -37,6 +39,9 @@ def apply_overrides(config: Makeable[object], overrides: list[str]) -> None:
     raw value coerced to its declared type. ``VALUE`` is first parsed as a
     JSON literal (so ``true`` / ``3e-4`` / ``[1, 2]`` decode naturally),
     falling back to the bare string, then cast against the field annotation.
+    A ``Makeable`` slot takes a config's dotted path, whose class is imported
+    and built with its defaults: overrides are operator input, as the factory
+    path is.
 
     Example:
       >>> apply_overrides(cfg, ["step.lr=3e-4", "name=run_a"])
@@ -67,7 +72,7 @@ def apply_overrides(config: Makeable[object], overrides: list[str]) -> None:
         leaf = keys[-1]
         annotation, _ = _override_field(node, leaf, path)
         try:
-            value = parse(raw, annotation)
+            value = parse(raw, annotation, allow_imports=True)
         except ReadError as e:
             # ``read`` raises ``ReadError`` when ``raw`` cannot coerce to the
             # field type -- e.g. a scalar for a nested-config field
