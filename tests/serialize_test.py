@@ -14,11 +14,19 @@ import json
 import operator
 import pickle
 
-from treekle import Hooks, PlainTree, ReadError, from_plain, to_plain
+from treekle import (
+    Hooks,
+    MutablePlainTree,
+    PlainTree,
+    ReadError,
+    from_plain,
+    json_loads,
+    to_plain,
+)
 
 import pytest
 
-from configgle.fig import Dataclass, Fig
+from configgle import Dataclass, Fig, Makeable
 from configgle.inline import InlineConfig, PartialConfig
 
 
@@ -326,6 +334,15 @@ class ImmutableDag:
         b: tuple[int, ...] = ()
         s: frozenset[int] = frozenset()
         t: frozenset[int] = frozenset()
+
+    def __init__(self, config: Config) -> None:
+        del config
+
+
+class Slots:
+    class Config(Fig["Slots"]):
+        child: Makeable[object] = field(default_factory=Leaf.Config)
+        optional: Makeable[object] | None = None
 
     def __init__(self, config: Config) -> None:
         del config
@@ -1236,6 +1253,80 @@ def test_bare_string_reduce_roundtrips_as_global_reference():
     """A ``__reduce__`` returning a bare name resolves to that module global."""
     back = _roundtrip(WithReducibleLeaves.Config(path=_THE_BARE_STRING_SINGLETON))
     assert back.path is _THE_BARE_STRING_SINGLETON
+
+
+def _read_deserialized(tree: PlainTree) -> object:
+    return Slots.Config.deserialize(tree)
+
+
+def _read_typed(tree: PlainTree) -> object:
+    return from_plain(tree, Slots.Config, allow_imports=True)
+
+
+def _read_json(tree: PlainTree) -> object:
+    return json_loads(json.dumps(tree), Slots.Config, allow_imports=True)
+
+
+@pytest.mark.parametrize("read", [_read_deserialized, _read_typed, _read_json])
+@pytest.mark.parametrize(
+    ("slot", "junk"),
+    [
+        ("child", {"v": 1}),
+        ("child", f"{__name__}.Leaf.Config"),
+        ("child", 5),
+        ("child", None),
+        ("optional", {"v": 1}),
+        ("optional", f"{__name__}.Leaf.Config"),
+        ("optional", 5),
+    ],
+    ids=repr,
+)
+def test_a_makeable_slot_refuses_plain_data_naming_no_config(
+    read: Callable[[PlainTree], object],
+    slot: str,
+    junk: MutablePlainTree,
+) -> None:
+    tree = to_plain(Slots.Config())
+    assert isinstance(tree, dict)
+    tree[slot] = junk
+
+    with pytest.raises(
+        ReadError,
+        match=(
+            rf"\['{slot}'\]: cannot read .* as .*Makeable.*; "
+            r"expected a py/object record of a class that fits it$"
+        ),
+    ):
+        read(tree)
+
+
+@pytest.mark.parametrize("read", [_read_deserialized, _read_typed, _read_json])
+@pytest.mark.parametrize("slot", ["child", "optional"])
+def test_a_makeable_slot_refuses_a_record_of_a_class_that_is_no_config(
+    read: Callable[[PlainTree], object],
+    slot: str,
+) -> None:
+    tree = to_plain(Slots.Config())
+    assert isinstance(tree, dict)
+    tree[slot] = {"py/object": f"{__name__}.Slots"}
+
+    with pytest.raises(
+        ReadError,
+        match=rf"\['{slot}'\]: cannot read .*Slots.* as .*Makeable",
+    ):
+        read(tree)
+
+
+@pytest.mark.parametrize("read", [_read_deserialized, _read_typed, _read_json])
+def test_a_makeable_slot_reads_a_tagged_config_or_null(
+    read: Callable[[PlainTree], object],
+) -> None:
+    config = Slots.Config()
+    config.child = Leaf.Config(v=2)
+
+    assert read(to_plain(config)) == config
+    config.optional = Leaf.Config(v=3)
+    assert read(to_plain(config)) == config
 
 
 if __name__ == "__main__":

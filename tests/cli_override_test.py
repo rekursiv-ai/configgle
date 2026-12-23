@@ -4,7 +4,7 @@ from dataclasses import field
 
 import pytest
 
-from configgle import Fig, apply_overrides
+from configgle import Fig, Makeable, apply_overrides
 
 
 class ChildJob:
@@ -26,6 +26,27 @@ class NestedJob:
         name: str = ""
         enabled: bool = False
         child: ChildJob.Config = field(default_factory=ChildJob.Config)
+
+    def __init__(self, config: Config):
+        self.config = config
+
+
+class OtherChildJob:
+    """A second job a slot can switch to."""
+
+    class Config(Fig["OtherChildJob"]):
+        lr: float = 1e-2
+
+    def __init__(self, config: Config):
+        self.lr = config.lr
+
+
+class SlotJob:
+    """Job whose children are slots any config may fill."""
+
+    class Config(Fig["SlotJob"]):
+        child: Makeable[object] = field(default_factory=ChildJob.Config)
+        optional: Makeable[object] | None = None
 
     def __init__(self, config: Config):
         self.config = config
@@ -56,7 +77,7 @@ def test_apply_overrides_top_level_scalar() -> None:
     assert config.name == "run_a"
 
 
-@pytest.mark.parametrize("raw", ["123", "1.5", "run_a"])
+@pytest.mark.parametrize("raw", ["123", "1.5", "run_a", f"{__name__}.ChildJob.Config"])
 def test_apply_overrides_keeps_the_text_for_a_str_field(raw: str) -> None:
     """``name=123`` means the text "123": a str field reads the raw text."""
     config = NestedJob.Config()
@@ -129,6 +150,49 @@ def test_apply_overrides_scalar_for_config_field_raises_valueerror() -> None:
     config = NestedJob.Config()
     with pytest.raises(ValueError, match="child"):
         apply_overrides(config, ["child=5"])
+
+
+def test_apply_overrides_switches_a_slot_to_the_config_its_tag_names() -> None:
+    """A slot takes a config as configgle serializes one: its class, then fields."""
+    config = SlotJob.Config()
+    tag = f'{{"py/object": "{__name__}.OtherChildJob.Config", "lr": 0.5}}'
+    apply_overrides(config, [f"child={tag}", f"optional={tag}"])
+    assert config.child == config.optional == OtherChildJob.Config(lr=0.5)
+    apply_overrides(config, ["optional=null"])
+    assert config.optional is None
+
+
+@pytest.mark.parametrize("name", ["child", "optional"])
+def test_apply_overrides_reads_a_dotted_path_as_that_config_with_defaults(
+    name: str,
+) -> None:
+    """``child=pkg.Job.Config`` switches the slot; ``child.lr=...`` then sets a field."""
+    config = SlotJob.Config()
+    apply_overrides(
+        config,
+        [f"{name}={__name__}.OtherChildJob.Config", f"{name}.lr=0.5"],
+    )
+    assert getattr(config, name) == OtherChildJob.Config(lr=0.5)
+
+
+@pytest.mark.parametrize("name", ["child", "optional"])
+@pytest.mark.parametrize(
+    "raw",
+    [f"{__name__}.NestedJob", f"{__name__}.Missing", '{"lr": 0.5}', "5"],
+)
+def test_apply_overrides_refuses_a_slot_value_that_is_no_config(
+    name: str,
+    raw: str,
+) -> None:
+    """A path to a non-config, an untagged mapping or a number would build nothing."""
+    with pytest.raises(
+        ValueError,
+        match=(
+            rf"^Override path `{name}` cannot set .*; "
+            r"expected a py/object record of a class that fits it$"
+        ),
+    ):
+        apply_overrides(SlotJob.Config(), [f"{name}={raw}"])
 
 
 def test_apply_overrides_path_through_a_scalar_field_raises_valueerror() -> None:
