@@ -24,7 +24,8 @@ dependencies = [
     # 0.3.3 writes a nested config untagged where its field type implies it, as the
     # serialize goldens freeze.
     # 0.4.1 leaves dataclass fields at their defaults out of trees.
-    "treekle>=0.4.1",
+    # 0.4.17 adds `parse(allow_imports=...)`, which config overrides call.
+    "treekle>=0.4.17",
     # 4.10 adds PEP 728 `TypedDict(closed=True)`; `PformatOptions` needs it.
     "typing_extensions>=4.16.0",
 ]
